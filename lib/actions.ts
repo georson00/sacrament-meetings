@@ -11,6 +11,7 @@ import {
  } from './meetings-db';
 
 import type { SacramentMeeting } from './types';
+import { requireAuth } from './auth-guard';
 
 const requiredText = z.string().trim().min(1, 'This field is required.');
 
@@ -138,6 +139,9 @@ export async function createMeeting(
   prevState: State,
   formData: FormData
 ): Promise<State> {
+  await requireAuth();
+
+
   void prevState;
 
   const rawData = getMeetingFormData(formData);
@@ -186,6 +190,8 @@ export async function updateMeeting(
   prevState: State,
   formData: FormData
 ): Promise<State> {
+  await requireAuth();
+
   void prevState;
 
   if (!Number.isSafeInteger(id) || id <= 0) {
@@ -248,6 +254,8 @@ export async function updateMeeting(
 export async function deleteMeeting(
   formData: FormData
 ): Promise<void> {
+  await requireAuth();
+
   const id = Number(formData.get('id'));
 
   if (!Number.isSafeInteger(id) || id <= 0) {

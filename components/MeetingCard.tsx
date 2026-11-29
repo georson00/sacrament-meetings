@@ -6,9 +6,13 @@ import DeleteMeetingButton from './DeleteMeetingButton';
 
 interface MeetingCardProps {
   meeting: SacramentMeeting;
+  canManage?: boolean;
 }
 
-export default function MeetingCard({ meeting }: MeetingCardProps) {
+export default function MeetingCard({
+  meeting,
+  canManage = false,
+}: MeetingCardProps) {
   const formattedDate = new Date(
     `${meeting.date}T12:00:00`
   ).toLocaleDateString('en-US', {
@@ -60,17 +64,21 @@ export default function MeetingCard({ meeting }: MeetingCardProps) {
           View Meeting Details
         </Link>
 
-        <Link
-          href={`/meetings/${meeting.id}/edit`}
-          className="inline-block rounded-md border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100"
-        >
-          Edit
-        </Link>
+        {canManage && (
+          <>
+            <Link
+              href={`/meetings/${meeting.id}/edit`}
+              className="inline-block rounded-md border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100"
+            >
+              Edit
+            </Link>
 
-        <DeleteMeetingButton
-          meetingId={meeting.id}
-          meetingDate={formattedDate}
-        />
+            <DeleteMeetingButton
+              meetingId={meeting.id}
+              meetingDate={formattedDate}
+            />
+          </>
+        )}
       </div>
     </article>
   );

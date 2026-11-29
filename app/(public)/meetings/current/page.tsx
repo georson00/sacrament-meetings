@@ -1,6 +1,13 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getMeetings } from "@/lib/meetings-db";
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Current Meeting',
+  description:
+    'View the current Lynbrook Ward sacrament meeting program, including hymns, prayers, speakers, and announcements.',
+};
 
 export default async function CurrentMeetingPage() {
   // Ensure the date is calculated at request time

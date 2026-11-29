@@ -1,7 +1,10 @@
-
+import { Suspense } from 'react';
 import MeetingForm from '@/components/MeetingForm';
+import { requireAuth } from '@/lib/auth-guard';
 
-export default function NewMeetingPage() {
+async function NewMeetingContent() {
+  await requireAuth();
+
   return (
     <section aria-labelledby="new-meeting-heading">
       <h1
@@ -13,5 +16,19 @@ export default function NewMeetingPage() {
 
       <MeetingForm />
     </section>
+  );
+}
+
+export default function NewMeetingPage() {
+  return (
+    <Suspense
+      fallback={
+        <p role="status" className="text-gray-600">
+          Loading...
+        </p>
+      }
+    >
+      <NewMeetingContent />
+    </Suspense>
   );
 }

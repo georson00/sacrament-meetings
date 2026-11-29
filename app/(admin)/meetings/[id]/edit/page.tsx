@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getMeetingById } from '@/lib/meetings-db';
 import EditMeetingForm from '@/components/EditMeetingForm';
+import { requireAuth } from '@/lib/auth-guard';
 
 type EditMeetingPageProps = {
   params: Promise<{ id: string }>;
@@ -11,6 +12,8 @@ type EditMeetingPageProps = {
 async function EditMeetingContent({
   params,
 }: EditMeetingPageProps) {
+  await requireAuth()
+
   const { id } = await params;
   const meetingId = Number(id);
 

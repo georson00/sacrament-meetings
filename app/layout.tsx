@@ -13,8 +13,24 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: 'Sacrament Meetings | Lynbrook Ward',
-  description: 'View sacrament meeting programs for Lynbrook Ward.',
+  metadataBase: new URL(
+    process.env.SITE_URL || 'http://localhost:3000'
+  ),
+  title: {
+    default: 'Sacrament Meeting Planner | Lynbrook Ward',
+    template: '%s | Lynbrook Ward',
+  },
+  description:
+    'View sacrament meeting programs, hymns, speakers, and announcements for Lynbrook Ward.',
+  applicationName: 'Sacrament Meeting Planner',
+  openGraph: {
+    title: 'Sacrament Meeting Planner | Lynbrook Ward',
+    description:
+      'Explore current and upcoming sacrament meeting programs for Lynbrook Ward.',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'Sacrament Meeting Planner',
+  },
 };
 
 export default function RootLayout({
